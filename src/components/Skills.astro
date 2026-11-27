@@ -1,6 +1,6 @@
 ---
 // src/components/Skills.astro
-// Front-page highlighted technical capabilities tailored for AI/ML, Computer Vision & Robotics roles
+// Scannable front-page technical pillars for AI/ML, Computer Vision & Robotics roles
 
 const skillPillars = [
   {
@@ -8,86 +8,80 @@ const skillPillars = [
     accent: 'cyan',
     metric: '70–100+ FPS',
     title: 'Computer Vision & Deep Learning',
-    summary: 'Custom object detection, spatio-temporal video modeling, multi-object tracking, and deterministic geometric vision.',
     skills: [
       'PyTorch',
       'TensorFlow',
-      'YOLO (Custom Training)',
+      'Custom YOLO',
       'OpenCV',
-      'CNN + LSTM Fusion',
-      'ByteTrack & DeepSORT',
-      'Kalman Filter & Hungarian Matching',
+      'CNN + LSTM',
+      'ByteTrack / DeepSORT',
+      'Kalman + Hungarian',
       'Canny / RANSAC / 2D FFT',
-      'Synthetic Data Augmentation',
-      'Scikit-learn',
+      'Synthetic Augmentation',
     ],
   },
   {
     id: 'edge-ai',
     accent: 'emerald',
-    metric: '< 15 ms Latency',
-    title: 'Edge AI & Model Optimization',
-    summary: 'Production inference acceleration, quantization, zero-downtime hot-swapping, and embedded compute bring-up.',
+    metric: '< 15 ms',
+    title: 'Edge AI & Inference',
     skills: [
       'TensorRT',
       'ONNX Runtime',
       'Model Quantization',
-      'Model Registry & MLflow',
       'NVIDIA Jetson Orin / Nano',
-      'Zero-Downtime Hot-Swapping',
-      'Real-Time Telemetry (FastAPI / WS)',
-      'Three.js 3D Digital Twin',
+      'Model Registry & MLflow',
+      'Zero-Downtime Hot-Swap',
+      'FastAPI / WebSockets',
+      'Three.js 3D Twin',
     ],
   },
   {
     id: 'robotics',
     accent: 'violet',
-    metric: '0.2 mm Precision',
-    title: 'Robotics, Sensor Fusion & HIL',
-    summary: 'Multi-modal perception and state estimation across climbing, aerial, and mobile autonomous inspection platforms.',
+    metric: '0.2 mm',
+    title: 'Robotics & Sensor Fusion',
     skills: [
       'ROS2 & Micro-ROS',
-      '3D LiDAR + Vision + IMU Fusion',
+      '3D LiDAR + IMU Fusion',
       'SLAM & Localization',
-      'Hardware-in-the-Loop (HIL)',
-      'NMPC / ADRC / PID Control',
+      'HIL Simulation & Validation',
+      'NMPC / ADRC / PID',
       'Gazebo & RViz',
-      'Ouster LiDAR / OAK-D / RealSense',
+      'Ouster / OAK-D / RealSense',
       'FreeRTOS & Embedded C++',
     ],
   },
   {
     id: 'genai-rag',
     accent: 'amber',
-    metric: '0% Hallucination',
-    title: 'Generative AI & RAG Systems',
-    summary: 'Local-first, cryptographically verifiable retrieval architectures with hybrid dense/sparse search and neural reranking.',
+    metric: '0% Halluc.',
+    title: 'Generative AI & RAG',
     skills: [
-      'RAG Pipelines',
+      'Hybrid RAG Pipelines',
       'LLM Fine-Tuning',
       'LangChain & LangGraph',
       'Qdrant Vector DB',
-      'Okapi BM25 + RRF Hybrid Search',
+      'Okapi BM25 + RRF',
       'Cross-Encoder Reranking',
-      'Legal AST Parent-Child Chunking',
-      'Google Gemini API',
+      'Legal AST Chunking',
+      'Google Gemini',
     ],
   },
   {
     id: 'languages-data',
     accent: 'blue',
     metric: 'Python · C++20',
-    title: 'Core Languages & Data Engineering',
-    summary: 'High-performance numerical computing, real-time C++ systems, automated testing, and reliable database pipelines.',
+    title: 'Core Languages & Data',
     skills: [
       'Python',
       'C++ (11/14/20)',
       'SQL & PostgreSQL',
-      'Bash / Shell Scripting',
+      'Bash Scripting',
       'NumPy & Pandas',
+      'Scikit-learn',
       'Pytest & Selenium',
-      'Tkinter Telemetry UIs',
-      'Async FastAPI & WebSockets',
+      'Tkinter Telemetry',
     ],
   },
   {
@@ -95,7 +89,6 @@ const skillPillars = [
     accent: 'rose',
     metric: 'GitOps CI/CD',
     title: 'MLOps, Cloud & DevOps',
-    summary: 'Reproducible multi-stage containers, IaC provisioning, secrets security, and automated edge-to-cloud deployment.',
     skills: [
       'Docker (Multi-Stage)',
       'Kubernetes',
@@ -113,11 +106,9 @@ const skillPillars = [
 <section id="skills" class="skills-section">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Technical Arsenal</span>
-      <h2 class="section-title">Core AI/ML, Vision &amp; Robotics Stack</h2>
-      <p class="section-subtitle">
-        Bridging algorithmic deep learning and perception research with production-hardened edge AI and autonomous robotics systems.
-      </p>
+      <span class="section-eyebrow">Technical Stack</span>
+      <h2 class="section-title">AI/ML, Computer Vision &amp; Robotics</h2>
+      <p class="section-subtitle">From deep learning architectures to real-time edge deployment.</p>
     </div>
 
     <div class="skills-grid">
@@ -127,7 +118,6 @@ const skillPillars = [
             <h3 class="card-title">{pillar.title}</h3>
             <span class="card-metric">{pillar.metric}</span>
           </div>
-          <p class="card-summary">{pillar.summary}</p>
           <ul class="tag-list">
             {pillar.skills.map((item) => (
               <li class="tech-chip">{item}</li>
@@ -141,7 +131,7 @@ const skillPillars = [
 
 <style>
   .skills-section {
-    padding: 5.5rem 0;
+    padding: 4.75rem 0;
     background:
       radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08), transparent 42%),
       radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.08), transparent 45%),
@@ -153,40 +143,39 @@ const skillPillars = [
 
   .section-header {
     text-align: center;
-    max-width: 740px;
-    margin: 0 auto 3.5rem;
+    max-width: 640px;
+    margin: 0 auto 2.75rem;
   }
 
   .section-title {
-    font-size: clamp(2rem, 4.2vw, 2.85rem);
+    font-size: clamp(1.9rem, 4vw, 2.65rem);
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.6rem;
   }
 
   .section-subtitle {
     color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 1rem;
   }
 
   .skills-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.4rem;
+    gap: 1.25rem;
   }
 
   .skill-card {
     background: linear-gradient(160deg, rgba(18, 25, 45, 0.88) 0%, rgba(11, 15, 28, 0.94) 100%);
     border: 1px solid var(--border-subtle);
-    border-radius: 1.15rem;
-    padding: 1.65rem;
+    border-radius: 1.1rem;
+    padding: 1.4rem;
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 1rem;
     position: relative;
     overflow: hidden;
-    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
   .skill-card::before {
@@ -203,7 +192,7 @@ const skillPillars = [
   .skill-card:hover {
     transform: translateY(-4px);
     border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 55%, transparent);
-    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
   }
 
   .accent-cyan { --card-accent: #38bdf8; }
@@ -215,13 +204,13 @@ const skillPillars = [
 
   .card-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
   }
 
   .card-title {
-    font-size: 1.18rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: #ffffff;
     line-height: 1.3;
@@ -235,24 +224,16 @@ const skillPillars = [
     color: var(--card-accent);
     background: color-mix(in srgb, var(--card-accent) 13%, transparent);
     border: 1px solid color-mix(in srgb, var(--card-accent) 32%, transparent);
-    padding: 0.24rem 0.55rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 999px;
     white-space: nowrap;
-  }
-
-  .card-summary {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    line-height: 1.55;
   }
 
   .tag-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.42rem;
     list-style: none;
-    margin-top: auto;
-    padding-top: 0.35rem;
   }
 
   .tech-chip {
@@ -261,13 +242,13 @@ const skillPillars = [
     color: #e2e8f0;
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(148, 163, 184, 0.16);
-    padding: 0.28rem 0.62rem;
-    border-radius: 0.42rem;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    padding: 0.26rem 0.6rem;
+    border-radius: 0.4rem;
+    transition: border-color 0.2s ease;
   }
 
   .skill-card:hover .tech-chip {
-    border-color: rgba(148, 163, 184, 0.26);
+    border-color: rgba(148, 163, 184, 0.28);
   }
 
   @media (max-width: 1080px) {
@@ -278,7 +259,7 @@ const skillPillars = [
 
   @media (max-width: 680px) {
     .skills-section {
-      padding: 4rem 0;
+      padding: 3.75rem 0;
     }
 
     .skills-grid {

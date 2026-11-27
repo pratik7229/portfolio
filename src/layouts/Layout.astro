@@ -5,10 +5,119 @@ interface Props {
   description?: string;
 }
 
+const siteUrl = 'https://pratik7229.github.io/portfolio/';
+const ogImage = 'https://pratik7229.github.io/portfolio/og-card.png';
+
 const {
   title = 'Pratik Walunj | AI/ML, Computer Vision & Robotics Engineer',
-  description = 'Portfolio of Pratik Walunj — AI/ML, Computer Vision, and Robotics Engineer specializing in low-latency TensorRT/YOLO edge vision, multi-modal LiDAR+IMU fusion, ROS2 robotics, and legally grounded RAG systems.',
+  description = 'Pratik Walunj — AI/ML, Computer Vision & Robotics Engineer (M.S. CS, UNR). Real-time TensorRT/YOLO edge vision (70–100+ FPS), 3D LiDAR + IMU fusion, ROS2 NVIDIA Jetson robotics, and 0%-hallucination Hybrid RAG systems.',
 } = Astro.props;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: 'Pratik Walunj Portfolio',
+      description,
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}#profilepage`,
+      url: siteUrl,
+      name: title,
+      mainEntity: { '@id': `${siteUrl}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}#person`,
+      name: 'Pratik Walunj',
+      alternateName: 'Pratik G. Walunj',
+      jobTitle: 'AI/ML, Computer Vision & Robotics Engineer',
+      description,
+      url: siteUrl,
+      image: 'https://pratik7229.github.io/portfolio/photo1.1.png',
+      email: 'mailto:pratikwalunj7229@gmail.com',
+      telephone: '+91-7410185566',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Pune',
+        addressRegion: 'Maharashtra',
+        addressCountry: 'IN',
+      },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'University of Nevada, Reno',
+        },
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Savitribai Phule Pune University',
+        },
+      ],
+      sameAs: [
+        'https://github.com/pratik7229',
+        'https://www.linkedin.com/in/pratik-walunj-060233193/',
+        'https://scholar.google.com/citations?user=iExhIXwAAAAJ&hl=en',
+      ],
+      knowsAbout: [
+        'Computer Vision',
+        'Deep Learning',
+        'Edge AI',
+        'TensorRT',
+        'ONNX Runtime',
+        'YOLO Object Detection',
+        'PyTorch',
+        'TensorFlow',
+        'Multi-Sensor Fusion',
+        '3D LiDAR SLAM',
+        'ROS2',
+        'NVIDIA Jetson',
+        'Autonomous Robotics',
+        'Retrieval-Augmented Generation (RAG)',
+        'LangGraph',
+        'Qdrant',
+        'Hardware-in-the-Loop Validation',
+        'Docker & Kubernetes',
+      ],
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      headline: 'Cube-Drone: A Hybrid Multi-Rotor Robotic Platform for 3D Mapping and Ultrasonic Inspection in Complex Structures',
+      author: [{ '@id': `${siteUrl}#person` }],
+      datePublished: '2026',
+      isPartOf: { '@type': 'Periodical', name: 'IEEE Robotics and Automation Letters (RA-L)' },
+      url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iExhIXwAAAAJ&citation_for_view=iExhIXwAAAAJ:zYLM7Y9cAGgC',
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      headline: 'SM-NMPC: Sliding Mode-Based Nonlinear Model Predictive Control for UAVs under Degraded Motor on Microcontrollers',
+      author: [{ '@id': `${siteUrl}#person` }],
+      datePublished: '2025',
+      isPartOf: { '@type': 'Periodical', name: 'IEEE Robotics and Automation Letters (RA-L)' },
+      url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iExhIXwAAAAJ&citation_for_view=iExhIXwAAAAJ:2osOgNQ5qMEC',
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      headline: 'A Multi-model Fusion of LiDAR-inertial Odometry via Localization and Mapping',
+      author: [{ '@id': `${siteUrl}#person` }],
+      datePublished: '2024',
+      isPartOf: { '@type': 'Periodical', name: 'IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)' },
+      url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iExhIXwAAAAJ&citation_for_view=iExhIXwAAAAJ:u-x6o8ySG0sC',
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      headline: 'CAIS: Culvert Autonomous Inspection Robotic System',
+      author: [{ '@id': `${siteUrl}#person` }],
+      datePublished: '2024',
+      isPartOf: { '@type': 'Periodical', name: 'IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)' },
+      url: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iExhIXwAAAAJ&citation_for_view=iExhIXwAAAAJ:d1gkVwhDpl0C',
+    },
+  ],
+};
 ---
 
 <!DOCTYPE html>
@@ -16,16 +125,52 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Pratik Walunj, AI Engineer, ML Engineer, Computer Vision Engineer, Robotics Engineer, TensorRT, ONNX Runtime, YOLO, PyTorch, ROS2, NVIDIA Jetson, 3D LiDAR Sensor Fusion, SLAM, RAG Pipeline, LangGraph, Qdrant, ConveyorVision, FSSAI RAG Chatbot, IEEE RA-L, IROS"
+    />
+    <meta name="author" content="Pratik Walunj" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#070a12" />
+    <link rel="canonical" href={siteUrl} />
+    <link rel="manifest" href="/portfolio/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+    <link rel="apple-touch-icon" href="/portfolio/logo.png" />
+
+    <!-- Open Graph / LinkedIn / Slack / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Pratik Walunj Portfolio" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pratik Walunj — AI/ML, Computer Vision and Robotics Engineer Portfolio" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={siteUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Pratik Walunj — AI/ML, Computer Vision and Robotics Engineer Portfolio" />
+
+    <!-- JSON-LD Structured Data for Google Rich Results & Knowledge Graph -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <title>{title}</title>
+
     <style is:global>
       :root {
         --bg-base: #070a12;
@@ -96,6 +241,39 @@ const {
         outline-offset: 3px;
       }
 
+      /* Decorative CSS Scroll Progress Bar (progressive enhancement via Scroll-Driven Animations) */
+      #scroll-progress {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: scroll()) {
+          @keyframes grow-scroll-progress {
+            from {
+              transform: scaleX(0);
+            }
+            to {
+              transform: scaleX(1);
+            }
+          }
+
+          #scroll-progress {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 1200;
+            background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+            transform-origin: 0 50%;
+            pointer-events: none;
+            animation: grow-scroll-progress auto linear;
+            animation-timeline: scroll();
+          }
+        }
+      }
+
       .visually-hidden:where(:not(:focus-within, :active)) {
         position: absolute !important;
         clip-path: inset(50%) !important;
@@ -133,24 +311,24 @@ const {
         align-items: center;
         gap: 0.5rem;
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.14em;
         color: var(--accent);
         background: rgba(56, 189, 248, 0.1);
         border: 1px solid rgba(56, 189, 248, 0.25);
-        padding: 0.35rem 0.9rem;
+        padding: 0.32rem 0.85rem;
         border-radius: 999px;
-        margin-bottom: 1rem;
+        margin-bottom: 0.85rem;
       }
 
       .site-footer {
         background: #05070d;
         border-top: 1px solid var(--border-subtle);
-        padding: 2.5rem 0;
+        padding: 2.25rem 0;
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
 
       .footer-inner {
@@ -180,6 +358,7 @@ const {
     </style>
   </head>
   <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <slot />
     <footer class="site-footer">

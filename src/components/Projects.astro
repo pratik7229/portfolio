@@ -18,10 +18,9 @@ const flagshipProjects = [
       { value: '10 Hz', label: '3D Twin Telemetry' },
     ],
     highlights: [
-      'Architected an end-to-end edge computer vision inference engine using TensorRT and ONNX Runtime for high-throughput defect classification.',
-      'Implemented deterministic multi-object tracking using Kalman Filter state estimation and ByteTrack with Hungarian matching to eliminate duplicate classifications.',
-      'Built full-stack telemetry microservices with an asynchronous FastAPI backend, WebSockets streaming at 10 Hz, and a Three.js 3D digital-twin interface.',
-      'Engineered GitHub Actions CI/CD multi-stage Docker builds and background workers for custom YOLO fine-tuning with zero-downtime weight hot-swapping.',
+      'TensorRT + ONNX Runtime edge inference achieving 70–100+ FPS at sub-15 ms latency.',
+      'Kalman Filter + ByteTrack (Hungarian matching) for deterministic multi-object tracking.',
+      'Async FastAPI + 10 Hz WebSockets + Three.js 3D digital twin with zero-downtime YOLO hot-swap.',
     ],
     tech: ['TensorRT', 'ONNX Runtime', 'YOLO', 'ByteTrack', 'Kalman Filter', 'FastAPI', 'WebSockets', 'Three.js', 'Docker', 'GitHub Actions'],
     github: 'https://github.com/pratik7229/ConveyorVision',
@@ -42,10 +41,9 @@ const flagshipProjects = [
       { value: '0%', label: 'Hallucination Rate' },
     ],
     highlights: [
-      'Architected an end-to-end local-first RAG pipeline over 60+ official FSSAI gazettes and compendiums (9,300+ chunks), cryptographically verified via SHA-256 hashing.',
-      'Engineered a custom Legal AST Parent-Child chunking engine with markdown table header and footnote cloning to preserve statutory exceptions and additive schedules.',
-      'Built a 2-stage hybrid retrieval system fusing dense semantic embeddings (all-MiniLM-L6-v2 in embedded Qdrant) with sparse lexical search (Okapi BM25) via Reciprocal Rank Fusion (RRF).',
-      'Integrated a Cross-Encoder neural reranker (ms-marco-MiniLM-L-6-v2) and dynamic parent-clause expansion, enforcing strict document citations with Google Gemini.',
+      'Local-first RAG over 60+ FSSAI gazettes (9,300+ chunks) with SHA-256 cryptographic provenance.',
+      'Custom Legal AST Parent-Child chunking preserving table headers, footnotes, and statutory exceptions.',
+      '2-stage Qdrant + Okapi BM25 (RRF) + Cross-Encoder reranking achieving 0% hallucination with Gemini.',
     ],
     tech: ['RAG', 'Qdrant', 'Okapi BM25', 'RRF', 'Cross-Encoder', 'Legal AST', 'LangChain', 'LangGraph', 'Google Gemini', 'SHA-256'],
     github: null,
@@ -451,10 +449,14 @@ const projectCategories = [
             <div class="video-wrapper" aria-hidden="true">
               {category.coverVideo ? (
                 <video
+                  loading="lazy"
+                  preload="none"
                   autoplay
                   muted
                   loop
                   playsinline
+                  width="640"
+                  height="360"
                   class="card-video"
                   poster="/portfolio/erdc .png"
                 >
@@ -644,6 +646,30 @@ const projectCategories = [
     align-items: center;
     justify-content: center;
     text-align: center;
+  }
+
+  .media-placeholder::before,
+  .media-placeholder::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(56, 189, 248, 0.75);
+    border-style: solid;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .media-placeholder::before {
+    top: 10px;
+    left: 10px;
+    border-width: 2px 0 0 2px;
+  }
+
+  .media-placeholder::after {
+    bottom: 10px;
+    right: 10px;
+    border-width: 0 2px 2px 0;
   }
 
   .placeholder-grid-bg {
@@ -1575,5 +1601,51 @@ const projectCategories = [
       if (modalBgVideo) modalBgVideo.pause();
       dialog.returnValue = '';
     });
+
+    // Respect prefers-reduced-motion on below-the-fold autoplaying category videos
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function syncReducedMotion(prefersReduced: boolean) {
+      document.querySelectorAll<HTMLVideoElement>('#projects video[autoplay]').forEach((vid) => {
+        if (prefersReduced) {
+          vid.removeAttribute('autoplay');
+          vid.pause();
+        }
+      });
+    }
+    syncReducedMotion(reducedMotionQuery.matches);
+    reducedMotionQuery.addEventListener('change', (e) => syncReducedMotion(e.matches));
+
+    // Fallback for browsers without native video loading="lazy" (Safari / Firefox)
+    if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
+      const lazyVideos = document.querySelectorAll<HTMLVideoElement>('#projects video[loading="lazy"]');
+      const mediaObserver = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const vid = entry.target as HTMLVideoElement;
+            if (vid.dataset.poster) {
+              vid.poster = vid.dataset.poster;
+              delete vid.dataset.poster;
+            }
+            vid.preload = 'metadata';
+            vid.load();
+            if (!reducedMotionQuery.matches) {
+              vid.play().catch(() => {});
+            }
+            obs.unobserve(vid);
+          }
+        },
+        { rootMargin: '200px 0px' },
+      );
+
+      lazyVideos.forEach((vid) => {
+        if (vid.hasAttribute('poster')) {
+          vid.dataset.poster = vid.getAttribute('poster') ?? '';
+          vid.removeAttribute('poster');
+        }
+        vid.preload = 'none';
+        mediaObserver.observe(vid);
+      });
+    }
   });
 </script>
