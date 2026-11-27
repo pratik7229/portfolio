@@ -1,0 +1,288 @@
+---
+// src/components/Skills.astro
+// Front-page highlighted technical capabilities tailored for AI/ML, Computer Vision & Robotics roles
+
+const skillPillars = [
+  {
+    id: 'cv-dl',
+    accent: 'cyan',
+    metric: '70–100+ FPS',
+    title: 'Computer Vision & Deep Learning',
+    summary: 'Custom object detection, spatio-temporal video modeling, multi-object tracking, and deterministic geometric vision.',
+    skills: [
+      'PyTorch',
+      'TensorFlow',
+      'YOLO (Custom Training)',
+      'OpenCV',
+      'CNN + LSTM Fusion',
+      'ByteTrack & DeepSORT',
+      'Kalman Filter & Hungarian Matching',
+      'Canny / RANSAC / 2D FFT',
+      'Synthetic Data Augmentation',
+      'Scikit-learn',
+    ],
+  },
+  {
+    id: 'edge-ai',
+    accent: 'emerald',
+    metric: '< 15 ms Latency',
+    title: 'Edge AI & Model Optimization',
+    summary: 'Production inference acceleration, quantization, zero-downtime hot-swapping, and embedded compute bring-up.',
+    skills: [
+      'TensorRT',
+      'ONNX Runtime',
+      'Model Quantization',
+      'Model Registry & MLflow',
+      'NVIDIA Jetson Orin / Nano',
+      'Zero-Downtime Hot-Swapping',
+      'Real-Time Telemetry (FastAPI / WS)',
+      'Three.js 3D Digital Twin',
+    ],
+  },
+  {
+    id: 'robotics',
+    accent: 'violet',
+    metric: '0.2 mm Precision',
+    title: 'Robotics, Sensor Fusion & HIL',
+    summary: 'Multi-modal perception and state estimation across climbing, aerial, and mobile autonomous inspection platforms.',
+    skills: [
+      'ROS2 & Micro-ROS',
+      '3D LiDAR + Vision + IMU Fusion',
+      'SLAM & Localization',
+      'Hardware-in-the-Loop (HIL)',
+      'NMPC / ADRC / PID Control',
+      'Gazebo & RViz',
+      'Ouster LiDAR / OAK-D / RealSense',
+      'FreeRTOS & Embedded C++',
+    ],
+  },
+  {
+    id: 'genai-rag',
+    accent: 'amber',
+    metric: '0% Hallucination',
+    title: 'Generative AI & RAG Systems',
+    summary: 'Local-first, cryptographically verifiable retrieval architectures with hybrid dense/sparse search and neural reranking.',
+    skills: [
+      'RAG Pipelines',
+      'LLM Fine-Tuning',
+      'LangChain & LangGraph',
+      'Qdrant Vector DB',
+      'Okapi BM25 + RRF Hybrid Search',
+      'Cross-Encoder Reranking',
+      'Legal AST Parent-Child Chunking',
+      'Google Gemini API',
+    ],
+  },
+  {
+    id: 'languages-data',
+    accent: 'blue',
+    metric: 'Python · C++20',
+    title: 'Core Languages & Data Engineering',
+    summary: 'High-performance numerical computing, real-time C++ systems, automated testing, and reliable database pipelines.',
+    skills: [
+      'Python',
+      'C++ (11/14/20)',
+      'SQL & PostgreSQL',
+      'Bash / Shell Scripting',
+      'NumPy & Pandas',
+      'Pytest & Selenium',
+      'Tkinter Telemetry UIs',
+      'Async FastAPI & WebSockets',
+    ],
+  },
+  {
+    id: 'devops-mlops',
+    accent: 'rose',
+    metric: 'GitOps CI/CD',
+    title: 'MLOps, Cloud & DevOps',
+    summary: 'Reproducible multi-stage containers, IaC provisioning, secrets security, and automated edge-to-cloud deployment.',
+    skills: [
+      'Docker (Multi-Stage)',
+      'Kubernetes',
+      'Terraform (IaC)',
+      'AWS (EC2)',
+      'Azure (VMs, Key Vault)',
+      'GitHub Actions',
+      'GitLab CI/CD & Jenkins',
+      'Linux (Ubuntu / Debian)',
+    ],
+  },
+];
+---
+
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Technical Arsenal</span>
+      <h2 class="section-title">Core AI/ML, Vision &amp; Robotics Stack</h2>
+      <p class="section-subtitle">
+        Bridging algorithmic deep learning and perception research with production-hardened edge AI and autonomous robotics systems.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      {skillPillars.map((pillar) => (
+        <article class={`skill-card accent-${pillar.accent}`}>
+          <div class="card-top">
+            <h3 class="card-title">{pillar.title}</h3>
+            <span class="card-metric">{pillar.metric}</span>
+          </div>
+          <p class="card-summary">{pillar.summary}</p>
+          <ul class="tag-list">
+            {pillar.skills.map((item) => (
+              <li class="tech-chip">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-section {
+    padding: 5.5rem 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.08), transparent 45%),
+      #090d18;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    position: relative;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .skill-card {
+    background: linear-gradient(160deg, rgba(18, 25, 45, 0.88) 0%, rgba(11, 15, 28, 0.94) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1.15rem;
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0.85;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 55%, transparent);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.35);
+  }
+
+  .accent-cyan { --card-accent: #38bdf8; }
+  .accent-emerald { --card-accent: #10b981; }
+  .accent-violet { --card-accent: #818cf8; }
+  .accent-amber { --card-accent: #f59e0b; }
+  .accent-blue { --card-accent: #60a5fa; }
+  .accent-rose { --card-accent: #f472b6; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .card-metric {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-accent) 32%, transparent);
+    padding: 0.24rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .card-summary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .tech-chip {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 0.28rem 0.62rem;
+    border-radius: 0.42rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .skill-card:hover .tech-chip {
+    border-color: rgba(148, 163, 184, 0.26);
+  }
+
+  @media (max-width: 1080px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .skills-section {
+      padding: 4rem 0;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

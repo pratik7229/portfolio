@@ -1,332 +1,282 @@
 ---
 // src/components/Collaborations.astro
+
+const partners = [
+  {
+    id: 'nasa',
+    accent: 'cyan',
+    org: 'NASA Langley',
+    subtitle: 'Langley Research Center',
+    project: 'Autonomous Steel Structure Inspection',
+    summary:
+      'Engineered magnetic climbing robots and ultrasonic NDT sensing stacks for inspecting 260-foot gantry structures and 100-foot vacuum spheres.',
+    kpis: [
+      { value: '2 yrs', label: 'Duration' },
+      { value: '260 ft', label: 'Gantry Target' },
+      { value: 'NDT', label: 'Ultrasonic Stack' },
+    ],
+    tags: ['Climbing Robotics', 'Edge Perception', 'NDT Evaluation'],
+    status: 'Field Validated',
+  },
+  {
+    id: 'erdc',
+    accent: 'emerald',
+    org: 'US Army ERDC',
+    subtitle: 'Engineer Research & Dev Center',
+    project: 'CAIS Culvert Inspection UGV',
+    summary:
+      'Built an autonomous UGV with Ouster 3D LiDAR, OAK-D Pro vision, and electrical resistivity sensing for structural health monitoring of civil infrastructure.',
+    kpis: [
+      { value: '2 yrs', label: 'Duration' },
+      { value: 'IROS', label: 'Published' },
+      { value: '3D', label: 'LiDAR SLAM' },
+    ],
+    tags: ['ROS2', '3D LiDAR Fusion', 'Autonomous UGV'],
+    status: 'Field Deployed',
+  },
+  {
+    id: 'jfe',
+    accent: 'amber',
+    org: 'JFE Steel Corp',
+    subtitle: 'Industrial Manufacturing',
+    project: 'High-Rise Industrial NDT Robotics',
+    summary:
+      'Deployed autonomous magnetic climbing robots for non-destructive thickness gauging across industrial steel storage tanks and high-rise chimneys.',
+    kpis: [
+      { value: '10+', label: 'Field Tests' },
+      { value: '0', label: 'Incidents' },
+      { value: '$110K', label: 'Funding' },
+    ],
+    tags: ['Industrial AI', 'Ultrasonic NDT', 'Production Ready'],
+    status: 'Production Ready',
+  },
+];
 ---
 
 <section id="collaborations" class="collaborations">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Strategic Partners</h2>
-      <p class="section-subtitle">Driving innovation through high-impact research collaborations with federal agencies and industry leaders.</p>
-      <div class="title-line"></div>
+      <span class="section-eyebrow">Research &amp; Industry Impact</span>
+      <h2 class="section-title">Strategic Research Collaborations</h2>
+      <p class="section-subtitle">
+        Delivering field-tested autonomous robotics, perception, and NDT systems with federal research agencies and global industrial partners.
+      </p>
     </div>
 
     <div class="collaborations-grid">
-      
-      <div class="collab-card nasa-card">
-        <div class="card-bg-layer"></div>
-        <div class="card-content">
+      {partners.map((partner) => (
+        <article class={`collab-card accent-${partner.accent}`}>
           <div class="card-top">
-            <div class="org-logo">
-              <span class="logo-emoji">🚀</span>
+            <div>
+              <h3>{partner.org}</h3>
+              <p class="org-sub">{partner.subtitle}</p>
             </div>
-            <div class="org-info">
-              <h3>NASA Langley</h3>
-              <p>Langley Research Facility</p>
-            </div>
+            <span class="status-badge">
+              <span class="pulse" aria-hidden="true"></span>
+              {partner.status}
+            </span>
           </div>
-          
+
           <div class="project-summary">
-            <h4>Climbing Robot for Steel Structure Inspection</h4>
-            <p>Developed climbing robot for 260 foot gantry, 100 foot vacuum sphere inspection</p>
+            <h4>{partner.project}</h4>
+            <p>{partner.summary}</p>
           </div>
 
           <div class="kpi-grid">
-            <div class="kpi">
-              <span class="kpi-val">2</span>
-              <span class="kpi-label">Years</span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-val">1</span>
-              <span class="kpi-label">Paper (in progress)</span>
-            </div>
+            {partner.kpis.map((kpi) => (
+              <div class="kpi">
+                <span class="kpi-val">{kpi.value}</span>
+                <span class="kpi-label">{kpi.label}</span>
+              </div>
+            ))}
           </div>
 
           <div class="tags">
-            <span>Inspection</span>
-            <span>Non Destructive Evaluation</span>
+            {partner.tags.map((tag) => (
+              <span>{tag}</span>
+            ))}
           </div>
-          
-          <div class="status-badge">
-            <span class="pulse"></span>
-            Active Collaboration
-          </div>
-        </div>
-      </div>
-
-      <div class="collab-card erdc-card">
-        <div class="card-bg-layer"></div>
-        <div class="card-content">
-          <div class="card-top">
-            <div class="org-logo">
-              <span class="logo-emoji">🏰</span>
-            </div>
-            <div class="org-info">
-              <h3>US Army ERDC</h3>
-              <p>Engineer Research & Dev Center</p>
-            </div>
-          </div>
-          
-          <div class="project-summary">
-            <h4>Culvert Inspection</h4>
-            <p>Engineered UGV for autonomous culvert inspection and structural health monitoring of civil works.</p>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi">
-              <span class="kpi-val">2</span>
-              <span class="kpi-label">Years</span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-val">1</span>
-              <span class="kpi-label">Paper (Published)</span>
-            </div>
-          </div>
-
-          <div class="tags">
-            <span>Civil Robotics</span>
-            <span>Non Destructive Evaluation</span>
-          </div>
-
-          <div class="status-badge success">
-            <span class="pulse"></span>
-            Field Deployed
-          </div>
-        </div>
-      </div>
-
-      <div class="collab-card jfe-card">
-        <div class="card-bg-layer"></div>
-        <div class="card-content">
-          <div class="card-top">
-            <div class="org-logo">
-              <span class="logo-emoji">🏭</span>
-            </div>
-            <div class="org-info">
-              <h3>JFE Steel Corp</h3>
-              <p>Industrial Manufacturing</p>
-            </div>
-          </div>
-          
-          <div class="project-summary">
-            <h4>Industrial Inspection</h4>
-            <p>Deployed climbing robots for NDT thickness gauging on high-rise storage tanks and chimneys.</p>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi">
-              <span class="kpi-val">10+</span>
-              <span class="kpi-label">Tests Inhouse</span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-val">0</span>
-              <span class="kpi-label">Incidents</span>
-            </div>
-            <div class="kpi">
-              <span class="kpi-val">$110K</span>
-              <span class="kpi-label">Funding Secured</span>
-            </div>
-          </div>
-
-          <div class="tags">
-            <span>Industrial IoT</span>
-            <span>NDT</span>
-          </div>
-
-          <div class="status-badge success">
-            <span class="pulse"></span>
-            Production Ready
-          </div>
-        </div>
-      </div>
-
+        </article>
+      ))}
     </div>
-
-    <div class="impact-dashboard">
-      <div class="impact-item">
-        <div class="impact-icon">💰</div>
-        <div class="impact-data">
-          <span class="impact-num">$110k+</span>
-          <span class="impact-label">Research Funding</span>
-        </div>
-      </div>
-      
-      <div class="impact-divider"></div>
-      
-      <div class="impact-item">
-        <div class="impact-icon">🌍</div>
-        <div class="impact-data">
-          <span class="impact-num">2</span>
-          <span class="impact-label">Continents</span>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
 
 <style>
   .collaborations {
-    padding: 6rem 0;
-    background: #0f1117;
-    position: relative;
-    overflow: hidden;
+    padding: 5.5rem 0;
+    background: #070a12;
   }
 
-  /* Dynamic Background */
-  .collaborations::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
-    pointer-events: none;
+  .section-header {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 3.25rem;
   }
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    position: relative; z-index: 2;
-  }
-
-  /* Header */
-  .section-header { text-align: center; margin-bottom: 4rem; }
   .section-title {
-    font-size: 3rem; font-weight: 700;
-    background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.85rem;
   }
-  .section-subtitle { color: #94a3b8; margin-top: 1rem; }
-  .title-line { width: 80px; height: 4px; background: #3b82f6; margin: 1.5rem auto; border-radius: 2px; }
 
-  /* Grid */
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+
   .collaborations-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-bottom: 5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 
-  /* --- HOLOGRAPHIC CARD --- */
   .collab-card {
+    background: linear-gradient(165deg, rgba(17, 24, 43, 0.86), rgba(10, 14, 26, 0.96));
+    border: 1px solid var(--border-subtle);
+    border-radius: 1.15rem;
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
     position: relative;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 1.5rem;
-    padding: 2rem;
     overflow: hidden;
-    transition: all 0.4s ease;
-    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
+
+  .collab-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--partner-accent, var(--accent));
+  }
+
+  .accent-cyan { --partner-accent: #38bdf8; }
+  .accent-emerald { --partner-accent: #10b981; }
+  .accent-amber { --partner-accent: #f59e0b; }
 
   .collab-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(59, 130, 246, 0.3);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--partner-accent) 45%, transparent);
   }
 
-  /* Animated Gradient Background on Hover */
-  .card-bg-layer {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
-    opacity: 0; transition: opacity 0.4s ease;
-  }
-  .collab-card:hover .card-bg-layer { opacity: 1; }
-
-  /* Specific Card Glows */
-  .nasa-card:hover .card-bg-layer { background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 60%); }
-  .erdc-card:hover .card-bg-layer { background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), transparent 60%); } /* Green for Army/Engineering */
-  .jfe-card:hover .card-bg-layer { background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.15), transparent 60%); } /* Orange for Industry */
-
-  /* Content Layout */
-  .card-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
-
-  .card-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-  .logo-emoji { font-size: 2.5rem; background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 12px; }
-  
-  .org-info h3 { font-size: 1.2rem; color: white; margin: 0; font-weight: 700; }
-  .org-info p { font-size: 0.8rem; color: #94a3b8; margin: 0; text-transform: uppercase; letter-spacing: 0.05em; }
-
-  .project-summary { margin-bottom: 1.5rem; flex-grow: 1; }
-  .project-summary h4 { color: #e2e8f0; font-size: 1rem; margin-bottom: 0.5rem; }
-  .project-summary p { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; }
-
-  /* KPI Grid */
-  .kpi-grid {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem;
-    margin-bottom: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 0.8rem;
-  }
-  .kpi { text-align: center; }
-  .kpi-val { display: block; color: white; font-weight: 700; font-size: 1.1rem; }
-  .kpi-label { display: block; color: #64748b; font-size: 0.7rem; text-transform: uppercase; }
-
-  /* Tags */
-  .tags { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
-  .tags span {
-    font-size: 0.75rem; color: #cbd5e1; background: rgba(255,255,255,0.05);
-    padding: 0.2rem 0.6rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
-  /* Status Badge */
+  .card-top h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .org-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
   .status-badge {
-    margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem;
-    font-size: 0.8rem; font-weight: 600; color: #60a5fa;
-    background: rgba(59, 130, 246, 0.1); padding: 0.4rem 0.8rem; border-radius: 20px;
-    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--partner-accent);
+    background: color-mix(in srgb, var(--partner-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--partner-accent) 32%, transparent);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
   }
-  .status-badge.success { color: #34d399; background: rgba(52, 211, 153, 0.1); }
 
   .pulse {
-    width: 8px; height: 8px; background: currentColor; border-radius: 50%;
-    box-shadow: 0 0 0 rgba(255,255,255, 0.4);
-    animation: pulse 2s infinite;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
   }
 
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(currentColor, 0.4); }
-    70% { box-shadow: 0 0 0 6px rgba(currentColor, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(currentColor, 0); }
+  .project-summary {
+    flex: 1;
   }
 
-  /* --- IMPACT DASHBOARD --- */
-  .impact-dashboard {
-    display: flex; justify-content: center; align-items: center; gap: 4rem;
-    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
-    border-radius: 2rem; padding: 2rem; margin-bottom: 2rem;
-    backdrop-filter: blur(10px);
-    max-width: 800px; margin: 0 auto 4rem;
+  .project-summary h4 {
+    color: #f1f5f9;
+    font-size: 1rem;
+    margin-bottom: 0.45rem;
   }
-  
-  .impact-item { display: flex; align-items: center; gap: 1rem; }
-  .impact-icon { font-size: 2.5rem; }
-  .impact-num { display: block; font-size: 2.5rem; font-weight: 800; color: white; line-height: 1; }
-  .impact-label { color: #94a3b8; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  .impact-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.1); }
 
-  /* Responsive */
-  @media (max-width: 900px) {
-    .impact-dashboard { flex-direction: column; gap: 2rem; align-items: center; text-align: center; }
-    .impact-divider { display: none; }
-    .impact-item { flex-direction: column; gap: 0.5rem; }
+  .project-summary p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    background: rgba(7, 10, 18, 0.55);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .kpi {
+    text-align: center;
+  }
+
+  .kpi-val {
+    display: block;
+    font-family: var(--font-display);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .kpi-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tags span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.35rem;
+  }
+
+  @media (max-width: 980px) {
+    .collaborations-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .collaborations {
+      padding: 4rem 0;
+    }
   }
 </style>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Simple fade-in observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.collab-card').forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = `all 0.6s ease ${i * 0.1}s`; // Stagger effect
-      observer.observe(el);
-    });
-  });
-</script>

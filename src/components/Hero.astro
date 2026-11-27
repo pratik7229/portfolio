@@ -1,51 +1,146 @@
 ---
 // src/components/Hero.astro
+
+const coreHighlights = [
+  'PyTorch & TensorFlow',
+  'TensorRT & ONNX',
+  'YOLO & Multi-Object Tracking',
+  '3D LiDAR + IMU Fusion',
+  'ROS2 & NVIDIA Jetson',
+  'RAG & LangGraph',
+];
+
+const heroKpis = [
+  { value: '70–100+', unit: 'FPS', label: 'Edge CV Inference (<15ms)' },
+  { value: '93%', unit: 'Acc', label: 'LiDAR + Vision + IMU Fusion' },
+  { value: '22', unit: 'Cites', label: 'IEEE RA-L & IROS Papers' },
+  { value: '0%', unit: 'Halluc.', label: 'Grounded Legal RAG Engine' },
+];
 ---
 
-<section class="hero">
-  <!-- Video Background -->
-  <div class="video-background">
-    <video class="background-video" autoplay muted playsinline>
-      <source src="/portfolio/video.mp4" type="video/mp4">
-      <source src="/portfolio/SpideyA.webm" type="video/webm">
-      <img src="/portfolio/erdc.png" alt="Robotics background" />
+<section id="home" class="hero">
+  <!-- Video Background (kept as is) -->
+  <div class="video-background" aria-hidden="true">
+    <video id="heroBgVideo" class="background-video" autoplay muted playsinline>
+      <source src="/portfolio/video.mp4" type="video/mp4" />
+      <source src="/portfolio/SpideyA.webm" type="video/webm" />
+      <img src="/portfolio/erdc .png" alt="" />
     </video>
     <div class="video-blend"></div>
+    <div class="video-bottom-fade"></div>
   </div>
+
+  <!-- Accessible Pause/Play control for persistent background video (WCAG 2.2.2) -->
+  <button
+    type="button"
+    id="heroVideoToggle"
+    class="video-toggle-btn"
+    aria-label="Pause background video"
+  >
+    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+      <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+    </svg>
+    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+      <polygon points="7,5 19,12 7,19"></polygon>
+    </svg>
+    <span id="heroVideoToggleLabel">Pause video</span>
+  </button>
+
   <!-- Content -->
   <div class="hero-container">
     <div class="hero-content">
-      <h2 class="hero-title">Build Robots That Think, Climb and Inspect</h2>
-      <p class="hero-subtitle">Developing AI-driven robotic solutions that automate complex inspection, navigation, and decision-making tasks.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="/portfolio/Pratik_Walunj_Resume_2026.pdf" download="Pratik_Walunj_Resume_2026.pdf" class="btn btn-outline">Download Resume</a>
+      <div class="role-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>AI/ML · Computer Vision · Robotics Engineer</span>
       </div>
-      
+
+      <h1 id="main-content" tabindex="-1" class="hero-title">
+        Engineering Real-Time <span class="title-accent">Computer Vision</span>, Edge AI &amp; Autonomous Robotics
+      </h1>
+
+      <p class="hero-subtitle">
+        M.S. in Computer Science (UNR) &amp; former AI Engineer at Air Corp. I architect low-latency
+        <strong>TensorRT / YOLO</strong> perception pipelines, multi-modal <strong>3D LiDAR + IMU</strong> fusion
+        models, <strong>ROS2</strong> autonomous inspection robotics on NVIDIA Jetson, and production
+        <strong>RAG</strong> systems.
+      </p>
+
+      <!-- Highlighted Front-Page Core Skill Pills -->
+      <ul class="hero-skill-pills" aria-label="Core technical specialties">
+        {coreHighlights.map((skill) => (
+          <li class="hero-skill-pill">{skill}</li>
+        ))}
+      </ul>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span>Explore AI &amp; Robotics Work</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a
+          href="/portfolio/Pratik_Walunj_Resume_2026.pdf"
+          download="Pratik_Walunj_Resume_2026.pdf"
+          class="btn btn-outline"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
+
       <!-- Social Links -->
       <div class="social-links">
         <a href="https://github.com/pratik7229" target="_blank" rel="noopener noreferrer" class="social-link">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
           </svg>
           <span>GitHub</span>
         </a>
-        
-        <a href="https://scholar.google.com/citations?user=iExhIXwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="social-link">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M10.93 2.045c-.547.366-3.22 2.14-5.938 3.945C2.272 7.794.05 9.286.05 9.304c0 .019.136.11.305.2.167.096 2.85 1.583 5.965 3.31 3.117 1.727 5.767 3.152 5.888 3.17.124.019.294-.029.45-.124.168-.096 2.844-1.577 5.956-3.295 3.115-1.72 5.762-3.146 5.885-3.165.122-.018-.62-.577-2.63-2.068-1.576-1.159-2.938-2.128-3.027-2.156-.122-.037-.306-.018-.426.037-.091.037-1.662 1.078-3.492 2.316-1.83 1.235-3.36 2.25-3.403 2.25-.041 0-1.572-1.015-3.402-2.25-1.83-1.238-3.4-2.279-3.491-2.316-.091-.055-.244-.074-.366-.037z"/>
-            <path d="M10.93 9.644c-.547.366-3.22 2.14-5.938 3.945C2.272 15.393.05 16.885.05 16.903c0 .019.136.11.305.2.167.096 2.85 1.583 5.965 3.31 3.117 1.727 5.767 3.152 5.888 3.17.124.019.294-.029.45-.124.168-.096 2.844-1.577 5.956-3.295 3.115-1.72 5.762-3.146 5.885-3.165.122-.018-.62-.577-2.63-2.068-1.576-1.159-2.938-2.128-3.027-2.156-.122-.037-.306-.018-.426.037-.091.037-1.662 1.078-3.492 2.316-1.83 1.235-3.36 2.25-3.403 2.25-.041 0-1.572-1.015-3.402-2.25-1.83-1.238-3.4-2.279-3.491-2.316-.091-.055-.244-.074-.366-.037z"/>
+
+        <a
+          href="https://scholar.google.com/citations?user=iExhIXwAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z" />
           </svg>
           <span>Google Scholar</span>
         </a>
-        
-        <a href="https://www.linkedin.com/in/pratik-walunj-060233193/" target="_blank" rel="noopener noreferrer" class="social-link">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+
+        <a
+          href="https://www.linkedin.com/in/pratik-walunj-060233193/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
           </svg>
           <span>LinkedIn</span>
         </a>
       </div>
+    </div>
+
+    <!-- Engineering Telemetry KPI Bar -->
+    <div class="hero-kpi-strip" aria-label="Engineering impact metrics">
+      {heroKpis.map((kpi) => (
+        <div class="kpi-pill">
+          <div class="kpi-top">
+            <span class="kpi-val">{kpi.value}</span>
+            <span class="kpi-unit">{kpi.unit}</span>
+          </div>
+          <span class="kpi-label">{kpi.label}</span>
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -57,15 +152,15 @@
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: #151726;
-    padding-top: 80px; /* For fixed header */
+    background: #070a12;
+    padding: 6.75rem 0 3.5rem;
   }
 
   .video-background {
     position: absolute;
     top: 0;
     right: 0;
-    width: 70%;
+    width: 68%;
     height: 100%;
     z-index: 1;
   }
@@ -75,55 +170,165 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
-    filter: brightness(0.8) contrast(1.1);
+    filter: brightness(0.75) contrast(1.08) saturate(1.05);
     transition: opacity 1s ease-in-out;
   }
 
   .video-blend {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 30%;
-    height: 100%;
+    inset: 0;
     background: linear-gradient(
       to right,
-      rgba(21, 23, 38, 1) 0%,
-      rgba(21, 23, 38, 0.8) 50%,
-      transparent 100%
+      #070a12 0%,
+      rgba(7, 10, 18, 0.92) 18%,
+      rgba(7, 10, 18, 0.45) 48%,
+      rgba(7, 10, 18, 0.18) 100%
     );
+  }
+
+  .video-bottom-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32%;
+    background: linear-gradient(to top, #070a12 0%, rgba(7, 10, 18, 0.65) 55%, transparent 100%);
+  }
+
+  .video-toggle-btn {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(7, 10, 18, 0.72);
+    backdrop-filter: blur(10px);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    min-height: 36px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .video-toggle-btn:hover {
+    border-color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+  }
+
+  .video-toggle-btn svg {
+    width: 14px;
+    height: 14px;
   }
 
   .hero-container {
     position: relative;
-    z-index: 2;
-    max-width: 1200px;
+    z-index: 3;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 1.5rem;
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
   }
 
   .hero-content {
-    max-width: 500px;
+    max-width: 650px;
     text-align: left;
-    margin: 0;
+  }
+
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #e0f2fe;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.4rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot {
+      animation: statusPulse 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes statusPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    }
+    60% {
+      box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    }
   }
 
   .hero-title {
-    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-size: clamp(2.15rem, 4.8vw, 3.65rem);
     font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    color: #ffffff;
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  .title-accent {
+    background: linear-gradient(120deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .hero-subtitle {
-    font-size: clamp(1.125rem, 3vw, 1.1rem);
+    font-size: clamp(1rem, 1.8vw, 1.12rem);
     color: #cbd5e1;
-    margin-bottom: 2.5rem;
-    line-height: 1.6;
+    margin-bottom: 1.6rem;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .hero-subtitle strong {
+    color: #f8fafc;
+    font-weight: 600;
+  }
+
+  .hero-skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .hero-skill-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 0.32rem 0.72rem;
+    border-radius: 0.45rem;
+    backdrop-filter: blur(8px);
   }
 
   .hero-actions {
@@ -131,330 +336,299 @@
     gap: 1rem;
     justify-content: flex-start;
     flex-wrap: wrap;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 0.75rem;
+    gap: 0.55rem;
+    padding: 0.88rem 1.65rem;
+    border-radius: 0.65rem;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
     cursor: pointer;
-    border: 2px solid transparent;
-    font-size: 1rem;
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-  }
-
-  .btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.6s ease;
-  }
-
-  .btn:hover::before {
-    left: 100%;
+    font-size: 0.96rem;
+    min-height: 46px;
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent) 0%, #2563eb 50%, #8b5cf6 100%);
-    background-size: 200% 200%;
-    color: white;
-    border: 2px solid rgba(59, 130, 246, 0.5);
-    box-shadow: 
-      0 4px 15px rgba(59, 130, 246, 0.4),
-      0 0 0 1px rgba(255, 255, 255, 0.1) inset,
-      0 0 20px rgba(59, 130, 246, 0.2) inset;
-    animation: gradientShift 3s ease infinite;
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    color: #ffffff;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38);
   }
 
   .btn-primary:hover {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #7c3aed 100%);
-    background-size: 200% 200%;
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 
-      0 8px 25px rgba(59, 130, 246, 0.6),
-      0 0 0 1px rgba(255, 255, 255, 0.2) inset,
-      0 0 30px rgba(59, 130, 246, 0.3) inset;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.42);
   }
 
   .btn-outline {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 
-      0 4px 15px rgba(0, 0, 0, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-    position: relative;
-  }
-
-  .btn-outline::after {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent, rgba(255, 255, 255, 0.4));
-    border-radius: 0.75rem;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    backdrop-filter: blur(10px);
   }
 
   .btn-outline:hover {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
-    border-color: rgba(255, 255, 255, 0.5);
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 
-      0 8px 25px rgba(255, 255, 255, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    background: rgba(30, 41, 59, 0.88);
+    border-color: rgba(56, 189, 248, 0.6);
+    transform: translateY(-2px);
   }
 
-  .btn-outline:hover::after {
-    opacity: 1;
-  }
-
-
-  /* Social Links Styles */
   .social-links {
     display: flex;
-    gap: 1.5rem;
+    gap: 0.75rem;
     align-items: center;
     flex-wrap: wrap;
   }
 
   .social-link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     color: #cbd5e1;
     text-decoration: none;
-    transition: all 0.3s ease;
-    padding: 0.5rem;
-    border-radius: 0.375rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 0.5rem;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    min-height: 38px;
   }
 
   .social-link:hover {
     color: var(--accent);
-    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(15, 23, 42, 0.9);
     transform: translateY(-2px);
   }
 
   .social-icon {
-    width: 1.5rem;
-    height: 1.5rem;
-    transition: all 0.3s ease;
-  }
-
-  .social-link:hover .social-icon {
-    transform: scale(1.1);
+    width: 1.15rem;
+    height: 1.15rem;
   }
 
   .social-link span {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 500;
   }
 
-  /* Animations */
-  @keyframes gradientShift {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
+  .hero-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 960px;
   }
 
-  /* Responsive Design */
-  @media (max-width: 768px) {
+  .kpi-pill {
+    background: rgba(11, 16, 30, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 0.9rem;
+    padding: 1rem 1.15rem;
+    backdrop-filter: blur(14px);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .kpi-pill:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .kpi-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .kpi-val {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .kpi-unit {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .kpi-label {
+    display: block;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 960px) {
     .video-background {
       width: 100%;
-      right: 0;
-    }
-    
-    .video-blend {
-      width: 100%;
-      background: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(21, 23, 38, 0.8) 50%,
-        rgba(21, 23, 38, 1) 100%
-      );
-    }
-    
-    .hero-content {
-      max-width: 100%;
-      text-align: center;
-    }
-    
-    .hero-actions {
-      justify-content: center;
-    }
-    
-    .social-links {
-      justify-content: center;
-      gap: 1rem;
-    }
-    
-    .social-link span {
-      font-size: 0.8rem;
     }
 
-    .btn {
-      padding: 0.875rem 1.5rem;
+    .video-blend {
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 10, 18, 0.72) 0%,
+        rgba(7, 10, 18, 0.84) 55%,
+        #070a12 100%
+      );
+    }
+
+    .hero-kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
     .hero {
-      min-height: 70vh;
-    }
-
-    .hero-title {
-      font-size: 1.5rem;
-    }
-
-    .hero-subtitle {
-      font-size: 1rem;
-    }
-    
-    .social-links {
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    
-    .social-link {
-      padding: 0.375rem;
+      padding: 6rem 0 4.5rem;
     }
 
     .hero-actions {
       flex-direction: column;
-      align-items: center;
     }
 
     .btn {
       width: 100%;
-      max-width: 250px;
+    }
+
+    .hero-kpi-strip {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+    }
+
+    .video-toggle-btn {
+      bottom: 0.85rem;
+      right: 1rem;
     }
   }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const videoElement = document.querySelector('.background-video');
-    
-    // 1. FIX: Ensure paths match your HTML structure (added /portfolio/)
+    const videoElement = document.getElementById('heroBgVideo') as HTMLVideoElement | null;
+    const toggleBtn = document.getElementById('heroVideoToggle');
+    const toggleLabel = document.getElementById('heroVideoToggleLabel');
+    const iconPause = toggleBtn?.querySelector('.icon-pause') as HTMLElement | null;
+    const iconPlay = toggleBtn?.querySelector('.icon-play') as HTMLElement | null;
+
     const videoSources = [
       { mp4: '/portfolio/video.mp4', webm: '/portfolio/video.webm' },
       { mp4: '/portfolio/SpideyA.mp4', webm: '/portfolio/SpideyA.webm' },
-      { mp4: '/portfolio/Cube.mp4', webm: '/portfolio/Cube.webm' }
+      { mp4: '/portfolio/Cube.mp4', webm: '/portfolio/Cube.webm' },
     ];
-    
+
     let currentVideoIndex = 0;
-    let isTransitioning = false; // Prevent double-firing
+    let isTransitioning = false;
+    let userPaused = false;
+
+    function syncVideoButton(isPaused: boolean) {
+      if (!toggleBtn || !toggleLabel) return;
+      toggleBtn.setAttribute('aria-label', isPaused ? 'Play background video' : 'Pause background video');
+      toggleLabel.textContent = isPaused ? 'Play video' : 'Pause video';
+      if (iconPause) iconPause.hidden = isPaused;
+      if (iconPlay) iconPlay.hidden = !isPaused;
+    }
+
+    if (videoElement && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      videoElement.pause();
+      userPaused = true;
+      syncVideoButton(true);
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      if (!videoElement) return;
+      if (videoElement.paused) {
+        userPaused = false;
+        videoElement.play().catch(() => {});
+        syncVideoButton(false);
+      } else {
+        userPaused = true;
+        videoElement.pause();
+        syncVideoButton(true);
+      }
+    });
 
     function playNextVideo() {
-      if (!videoElement || isTransitioning) return;
+      if (!videoElement || isTransitioning || userPaused) return;
       isTransitioning = true;
 
-      // Calculate next index
       currentVideoIndex = (currentVideoIndex + 1) % videoSources.length;
       const nextVideo = videoSources[currentVideoIndex];
-      
-      // Fade out
+
       videoElement.style.opacity = '0';
-      
+
       setTimeout(() => {
-        // Swap sources
+        if (!videoElement || userPaused) {
+          isTransitioning = false;
+          return;
+        }
         videoElement.innerHTML = '';
-        
+
         const mp4Source = document.createElement('source');
         mp4Source.src = nextVideo.mp4;
         mp4Source.type = 'video/mp4';
-        
+
         const webmSource = document.createElement('source');
         webmSource.src = nextVideo.webm;
         webmSource.type = 'video/webm';
-        
+
         videoElement.appendChild(mp4Source);
         videoElement.appendChild(webmSource);
-        
-        // Load and Play
+
         videoElement.load();
-        
+
         const playPromise = videoElement.play();
-        
         if (playPromise !== undefined) {
-          playPromise.then(() => {
-            // Fade in only after successful play
-            videoElement.style.opacity = '1';
-            isTransitioning = false;
-          }).catch(error => {
-            console.error("Auto-play prevented:", error);
-            // Even if it fails, reset transition lock so we can try again
-            isTransitioning = false; 
-          });
+          playPromise
+            .then(() => {
+              videoElement.style.opacity = '1';
+              isTransitioning = false;
+            })
+            .catch(() => {
+              videoElement.style.opacity = '1';
+              isTransitioning = false;
+            });
+        } else {
+          videoElement.style.opacity = '1';
+          isTransitioning = false;
         }
-      }, 1000); // Wait for fade out to finish
+      }, 900);
     }
 
     if (videoElement) {
-      // Event listener for when the video naturally ends
       videoElement.addEventListener('ended', playNextVideo);
-      
-      // Fallback: If video fails to load, skip to next
-      videoElement.addEventListener('error', (e) => {
-        console.log('Video error, skipping...', e);
-        isTransitioning = false; // Reset lock
+      videoElement.addEventListener('error', () => {
+        isTransitioning = false;
         playNextVideo();
       });
     }
 
-    // ... (Keep your Smooth Scroll and Download Button logic here) ...
-    // Smooth scroll for View My Work button
-    const viewWorkBtn = document.querySelector('a[href="#projects"]');
-    if (viewWorkBtn) {
-      viewWorkBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const projectsSection = document.querySelector('#projects');
-        if (projectsSection) {
-          const headerEl = document.querySelector('.header');
-          const headerHeight = headerEl?.offsetHeight ?? 80;
-          const rect = projectsSection.getBoundingClientRect();
-          const targetPosition = rect.top + window.pageYOffset - headerHeight;
-          window.scrollTo({
-            top: Math.max(0, Math.round(targetPosition)),
-            behavior: 'smooth'
-          });
-        }
-      });
-    }
-
-    // Download resume button enhancement
-    const downloadBtn = document.querySelector('a[download]');
-    if (downloadBtn) {
-      downloadBtn.addEventListener('click', (e) => {
-        const target = e.target;
-        const btn = target?.closest('.btn');
-        if (btn) {
-          btn.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            btn.style.transform = '';
-          }, 150);
-        }
-      });
-    }
+    const viewWorkBtn = document.querySelector<HTMLAnchorElement>('.hero a[href="#projects"]');
+    viewWorkBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const projectsSection = document.querySelector<HTMLElement>('#projects');
+      if (projectsSection) {
+        const headerEl = document.querySelector<HTMLElement>('.header');
+        const headerHeight = headerEl?.offsetHeight ?? 72;
+        const targetPosition = projectsSection.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({
+          top: Math.max(0, Math.round(targetPosition)),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
+      }
+    });
   });
 </script>

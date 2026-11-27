@@ -1,77 +1,197 @@
 ---
 // src/layouts/Layout.astro
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Pratik Walunj | AI/ML, Computer Vision & Robotics Engineer',
+  description = 'Portfolio of Pratik Walunj — AI/ML, Computer Vision, and Robotics Engineer specializing in low-latency TensorRT/YOLO edge vision, multi-modal LiDAR+IMU fusion, ROS2 robotics, and legally grounded RAG systems.',
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pratik Waluni - Robotics</title>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-      
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070a12" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <style is:global>
       :root {
-        --primary: #0a0a0a;
-        --secondary: #3d326e;
-        --accent: #3b82f6;
+        --bg-base: #070a12;
+        --bg-elevated: #0d1220;
+        --bg-surface: #12182b;
+        --bg-glass: rgba(17, 24, 39, 0.72);
+        --border-subtle: rgba(148, 163, 184, 0.14);
+        --border-accent: rgba(56, 189, 248, 0.35);
+        --primary: #070a12;
+        --secondary: #1e293b;
+        --accent: #38bdf8;
+        --accent-strong: #2563eb;
+        --accent-violet: #818cf8;
+        --accent-emerald: #10b981;
         --text: #f8fafc;
+        --text-secondary: #cbd5e1;
         --text-muted: #94a3b8;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-display: 'Space Grotesk', 'Inter', sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       }
-      
-      * {
+
+      *,
+      *::before,
+      *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-      
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: var(--primary);
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-base);
         color: var(--text);
-        line-height: 1.6;
       }
-      
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-base);
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+      }
+
+      code,
+      .mono {
+        font-family: var(--font-mono);
+      }
+
+      :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 2000;
+        padding: 0.65rem 1.1rem;
+        border-radius: 0.5rem;
+        background: var(--accent-strong);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      }
+
       .container {
-        max-width: 1200px;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0 1.5rem;
       }
-      
-      .btn {
-        display: inline-block;
-        padding: 0.75rem 1.5rem;
-        border-radius: 0.375rem;
-        font-weight: 500;
+
+      .section-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+
+      .site-footer {
+        background: #05070d;
+        border-top: 1px solid var(--border-subtle);
+        padding: 2.5rem 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
         text-decoration: none;
-        transition: all 0.3s ease;
-        cursor: pointer;
+        transition: color 0.2s ease;
       }
-      
-      .btn-primary {
-        background-color: var(--accent);
-        color: white;
-        border: 1px solid var(--accent);
-      }
-      
-      .btn-primary:hover {
-        background-color: #2563eb;
-        border-color: #2563eb;
-      }
-      
-      .btn-outline {
-        background-color: transparent;
-        color: var(--text);
-        border: 1px solid var(--text-muted);
-      }
-      
-      .btn-outline:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        border-color: var(--text);
+
+      .footer-links a:hover {
+        color: var(--accent);
       }
     </style>
   </head>
   <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <slot />
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© {new Date().getFullYear()} Pratik Walunj · AI/ML, Computer Vision &amp; Robotics Engineer</p>
+        <div class="footer-links">
+          <a href="https://github.com/pratik7229" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/pratik-walunj-060233193/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=iExhIXwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="mailto:pratikwalunj7229@gmail.com">pratikwalunj7229@gmail.com</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
