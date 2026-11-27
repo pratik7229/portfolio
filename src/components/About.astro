@@ -539,7 +539,7 @@
 
   .about-main-grid {
     display: grid;
-    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-columns: clamp(320px, 26%, 390px) minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }
@@ -566,7 +566,7 @@
 
   .profile-image {
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 5;
     display: block;
     object-fit: cover;
     object-position: top center;

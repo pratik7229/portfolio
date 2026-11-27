@@ -6,11 +6,12 @@ const flagshipProjects = [
     id: 'conveyor-vision',
     categoryId: 'ai-vision',
     badge: 'Flagship · Edge Computer Vision',
-    status: 'Demo Video Placeholder',
+    status: 'Edge Vision · 70–100+ FPS',
     name: 'ConveyorVision: Real-Time Edge AI Defect Inspection & PLC Automation',
     tagline: '70–100+ FPS TensorRT / ONNX Edge Inference · Sub-15 ms Latency · 3D Digital Twin',
-    placeholderTitle: 'ConveyorVision — Live Inference & 3D Digital Twin Demo',
-    placeholderNote: 'Media placeholder ready for conveyor_vision.mp4 or live defect-tracking capture',
+    visualKicker: 'SYSTEM ARCHITECTURE · EDGE INFERENCE',
+    visualTitle: 'End-to-End Real-Time Defect Detection & 3D Twin Pipeline',
+    visualSubtitle: 'TensorRT + ONNX Runtime · Deterministic ByteTrack Tracking · Zero-Downtime Hot-Swap',
     pipelineStages: ['Camera Stream', 'TensorRT / YOLO', 'ByteTrack + Kalman', 'FastAPI 10Hz WS', 'Three.js 3D Twin'],
     metrics: [
       { value: '70–100+', label: 'FPS Throughput' },
@@ -29,11 +30,12 @@ const flagshipProjects = [
     id: 'rag-fssai-chatbot',
     categoryId: 'genai-rag',
     badge: 'Flagship · Freelance Consultant · GenAI & RAG',
-    status: 'Interactive Demo Placeholder',
+    status: 'Local-First · 0% Hallucination',
     name: 'RAG FSSAI Chatbot: Legally Grounded Regulatory AI Assistant',
     tagline: 'Local-First Hybrid RAG · 60+ FSSAI Gazettes (9,300+ Chunks) · 0% Hallucination',
-    placeholderTitle: 'RAG FSSAI Chatbot — Clause-Grounded Regulatory Assistant Demo',
-    placeholderNote: 'Media placeholder ready for rag_fssai_demo.mp4 or chat UI walkthrough capture',
+    visualKicker: 'SYSTEM ARCHITECTURE · LEGAL HYBRID RAG',
+    visualTitle: 'Cryptographically Verified Clause-Grounded Retrieval Pipeline',
+    visualSubtitle: 'SHA-256 Provenance · Legal AST Parent-Child Chunking · Qdrant + BM25 RRF · Cross-Encoder',
     pipelineStages: ['60+ FSSAI Gazettes', 'SHA-256 + Legal AST', 'Qdrant + BM25 (RRF)', 'Cross-Encoder Rerank', 'Gemini Grounded Citation'],
     metrics: [
       { value: '9,300+', label: 'Verified Chunks' },
@@ -96,7 +98,7 @@ const projectCategories = [
         description:
           'Architected an end-to-end edge computer vision inference engine using TensorRT and ONNX Runtime (70–100+ FPS, sub-15 ms latency). Integrated Kalman Filter + ByteTrack Hungarian multi-object tracking, async FastAPI + 10 Hz WebSockets telemetry, Three.js 3D digital-twin tolerance verification, and zero-downtime YOLO hot-swapping.',
         media: null,
-        placeholderLabel: 'ConveyorVision Demo Video Placeholder',
+        placeholderLabel: 'ConveyorVision — TensorRT Edge Inference Pipeline',
         github: 'https://github.com/pratik7229/ConveyorVision',
         youtube: null,
         impact: ['70–100+ FPS (<15 ms)', 'ByteTrack + Kalman Tracking', 'Three.js 3D Digital Twin', 'Zero-Downtime Hot-Swap'],
@@ -171,7 +173,7 @@ const projectCategories = [
         description:
           'Local-first RAG pipeline over 60+ official FSSAI gazettes and compendiums (9,300+ chunks) with SHA-256 cryptographic provenance. Features a custom Legal AST Parent-Child chunking engine with markdown table header and footnote cloning, 2-stage hybrid retrieval (all-MiniLM-L6-v2 in embedded Qdrant + Okapi BM25 via RRF), and Cross-Encoder reranking (ms-marco-MiniLM-L-6-v2) grounded with Google Gemini.',
         media: null,
-        placeholderLabel: 'RAG FSSAI Chatbot Interactive Demo Placeholder',
+        placeholderLabel: 'RAG FSSAI — Hybrid Legal Retrieval Pipeline',
         github: null,
         youtube: null,
         impact: ['0% Hallucination Rate', '9,300+ SHA-256 Verified Chunks', 'Hybrid Qdrant + BM25 RRF', 'Cross-Encoder Reranking'],
@@ -328,19 +330,24 @@ const projectCategories = [
           <h3 class="flagship-title">{proj.name}</h3>
           <p class="flagship-tagline">{proj.tagline}</p>
 
-          <!-- Dedicated Visual / Video Placeholder Container -->
-          <div class="media-placeholder" role="region" aria-label={proj.placeholderTitle}>
+          <!-- 16:9 Visual Architecture Stage (ready to swap for video anytime) -->
+          <div class="media-placeholder" role="region" aria-label={proj.visualTitle}>
             <div class="placeholder-grid-bg" aria-hidden="true"></div>
             <div class="placeholder-content">
               <div class="placeholder-icon-wrap" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
-                  <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <line x1="10" y1="6.5" x2="14" y2="6.5"></line>
+                  <line x1="6.5" y1="10" x2="6.5" y2="14"></line>
+                  <line x1="17.5" y1="10" x2="17.5" y2="14"></line>
                 </svg>
               </div>
-              <span class="placeholder-kicker">MEDIA PLACEHOLDER</span>
-              <p class="placeholder-title">{proj.placeholderTitle}</p>
-              <p class="placeholder-note">{proj.placeholderNote}</p>
+              <span class="placeholder-kicker">{proj.visualKicker}</span>
+              <p class="placeholder-title">{proj.visualTitle}</p>
+              <p class="placeholder-note">{proj.visualSubtitle}</p>
               <div class="pipeline-flow" aria-label="System architecture pipeline">
                 {proj.pipelineStages.map((stage, idx) => (
                   <>
@@ -488,8 +495,8 @@ const projectCategories = [
           <video id="modalBgVideo" loop muted playsinline class="modal-bg-video" hidden></video>
           <div id="modalPlaceholderVisual" class="modal-placeholder-bg" hidden>
             <div class="modal-placeholder-box">
-              <span class="placeholder-kicker">MEDIA PLACEHOLDER</span>
-              <p id="modalPlaceholderText">Demo Video Coming Soon</p>
+              <span class="placeholder-kicker">SYSTEM ARCHITECTURE</span>
+              <p id="modalPlaceholderText">Production AI Pipeline</p>
             </div>
           </div>
           <div class="modal-bg-gradient"></div>
@@ -611,9 +618,9 @@ const projectCategories = [
   .placeholder-status-pill {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #fbbf24;
-    background: rgba(245, 158, 11, 0.12);
-    border: 1px dashed rgba(245, 158, 11, 0.45);
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.32);
     padding: 0.24rem 0.65rem;
     border-radius: 999px;
   }
@@ -634,14 +641,15 @@ const projectCategories = [
   .media-placeholder {
     position: relative;
     border-radius: 0.95rem;
-    border: 1.5px dashed rgba(56, 189, 248, 0.42);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     background:
       radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.14), transparent 55%),
       radial-gradient(circle at 82% 80%, rgba(129, 140, 248, 0.14), transparent 55%),
       #060912;
     padding: 1.5rem 1.25rem;
-    overflow: hidden;
-    min-height: 215px;
+    overflow: clip;
+    aspect-ratio: 16 / 9;
+    min-block-size: 220px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -714,7 +722,7 @@ const projectCategories = [
     font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.14em;
-    color: #fbbf24;
+    color: #38bdf8;
     font-weight: 700;
   }
 
@@ -976,9 +984,10 @@ const projectCategories = [
 
   .category-card {
     position: relative;
-    height: 360px;
+    aspect-ratio: 4 / 3;
+    min-block-size: 280px;
     border-radius: 1.2rem;
-    overflow: hidden;
+    overflow: clip;
     cursor: pointer;
     border: 1px solid var(--border-subtle);
     background: #0d1220;
@@ -1106,10 +1115,10 @@ const projectCategories = [
     border-radius: 1.25rem;
     background: #0d1220;
     color: var(--text);
-    width: min(94vw, 1180px);
-    height: min(86vh, 760px);
-    max-width: none;
-    max-height: none;
+    inline-size: min(92%, 1340px);
+    block-size: min(86dvh, 800px);
+    max-inline-size: none;
+    max-block-size: none;
     overflow: hidden;
     box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75);
   }
@@ -1172,7 +1181,7 @@ const projectCategories = [
   }
 
   .modal-placeholder-box {
-    border: 1px dashed rgba(56, 189, 248, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     background: rgba(7, 10, 18, 0.75);
     border-radius: 0.8rem;
     padding: 0.9rem 1.15rem;
@@ -1500,7 +1509,7 @@ const projectCategories = [
           modalBgVideo.hidden = true;
           modalPlaceholderVisual.hidden = false;
           if (modalPlaceholderText) {
-            modalPlaceholderText.textContent = sub.placeholderLabel || 'Demo Video Placeholder';
+            modalPlaceholderText.textContent = sub.placeholderLabel || 'Production AI System Architecture';
           }
         }
       }
