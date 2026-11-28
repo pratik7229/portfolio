@@ -1,0 +1,16 @@
+{
+  "name": "Pratik Walunj — AI/ML, Computer Vision & Robotics Engineer",
+  "short_name": "Pratik Walunj",
+  "description": "Portfolio of Pratik Walunj — AI/ML, Computer Vision, Edge AI, and Autonomous Robotics Engineer.",
+  "start_url": "/portfolio/",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    {
+      "src": "/portfolio/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
